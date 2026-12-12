@@ -15,7 +15,7 @@
 }
 
 body {
-    background: #0B1120;
+    background: black;
     height: 100vh;
     display: flex;
     justify-content: center;
@@ -26,7 +26,7 @@ body {
 .title {
     position: absolute;
     top: 20px;
-    color: rgb(8, 145, 173) ;
+    color: #818CF8 ;
     text-align: center;
 }
 
@@ -44,14 +44,17 @@ body {
     height: 150px;
     margin-left: -70px;
     border-radius: 50%;
-    background: #38BDF8;
+    background: #818CF8;
     color: #0B1120;
     font-weight: bold;
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
-    box-shadow: 0 0 30px #38BDF8;
+    box-shadow: 0 0 30px #818CF8;
+    cursor: pointer;
+    text-decoration: none;
+    z-index: 10;
 }
 
 /* Rotating box */
@@ -63,7 +66,7 @@ body {
 }
 
 /* Small circles */
-.orbit a {
+.orbit > div {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -73,72 +76,73 @@ body {
     text-decoration: none;
 }
     
-    /* Circle design */
-    .orbit div {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        background: #151E32;
-        border: 2px solid #38BDF8;
-        color: #fff;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        animation: spin-back 40s linear infinite;
-    }
-
-    .orbit a:hover div {
-        background: #38BDF8;
-    color: #0B1120;
+/* Circle design */
+.orbit div div {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: black;
+    border: 2px solid #818CF8;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: spin-back 40s linear infinite;
 }
-    /* Circle positions */
 
-    #c1  { margin-left: 205px;  margin-top: -25px; }   
-    #c2  { margin-left: 194px;  margin-top: 46px; }
-    #c3  { margin-left: 161px;  margin-top: 110px; }
-    #c4  { margin-left: 110px;  margin-top: 161px; }
-    #c5  { margin-left: 46px;   margin-top: 194px; }
-    #c6  { margin-left: -25px;  margin-top: 205px; }   
-    #c7  { margin-left: -96px;  margin-top: 194px; }
-    #c8  { margin-left: -160px; margin-top: 161px; }
-    #c9  { margin-left: -211px; margin-top: 110px; }
-    #c10 { margin-left: -244px; margin-top: 46px; }
-    #c11 { margin-left: -255px; margin-top: -25px; }   
-    #c12 { margin-left: -244px; margin-top: -96px; }
-    #c13 { margin-left: -211px; margin-top: -160px; }
-    #c14 { margin-left: -160px; margin-top: -211px; }
-    #c15 { margin-left: -96px;  margin-top: -244px; }
-    #c16 { margin-left: -25px;  margin-top: -255px; }  
-    #c17 { margin-left: 46px;   margin-top: -244px; }
-    #c18 { margin-left: 110px;  margin-top: -211px; }
-    #c19 { margin-left: 161px;  margin-top: -160px; }
-    #c20 { margin-left: 194px;  margin-top: -96px; }
+.orbit > div:hover div {
+    background: #818CF8;
+    color: black;
+}
 
-    /* Pause on hover */
-    .orbit:hover,
-    .orbit:hover div {
-        animation-play-state: paused;
+/* Circle positions */
+
+#c1  { margin-left: 205px;  margin-top: -25px; }   
+#c2  { margin-left: 194px;  margin-top: 46px; }
+#c3  { margin-left: 161px;  margin-top: 110px; }
+#c4  { margin-left: 110px;  margin-top: 161px; }
+#c5  { margin-left: 46px;   margin-top: 194px; }
+#c6  { margin-left: -25px;  margin-top: 205px; }   
+#c7  { margin-left: -96px;  margin-top: 194px; }
+#c8  { margin-left: -160px; margin-top: 161px; }
+#c9  { margin-left: -211px; margin-top: 110px; }
+#c10 { margin-left: -244px; margin-top: 46px; }
+#c11 { margin-left: -255px; margin-top: -25px; }   
+#c12 { margin-left: -244px; margin-top: -96px; }
+#c13 { margin-left: -211px; margin-top: -160px; }
+#c14 { margin-left: -160px; margin-top: -211px; }
+#c15 { margin-left: -96px;  margin-top: -244px; }
+#c16 { margin-left: -25px;  margin-top: -255px; }  
+#c17 { margin-left: 46px;   margin-top: -244px; }
+#c18 { margin-left: 110px;  margin-top: -211px; }
+#c19 { margin-left: 161px;  margin-top: -160px; }
+#c20 { margin-left: 194px;  margin-top: -96px; }
+
+/* Pause on hover */
+.orbit:hover,
+.orbit:hover div {
+    animation-play-state: paused;
+}
+
+/* Animations */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
     }
+}
 
-    /* Animations */
-    @keyframes spin {
-        to {
-            transform: rotate(360deg);
-        }
+@keyframes spin-back {
+    to {
+        transform: rotate(-360deg);
     }
+}
 
-    @keyframes spin-back {
-        to {
-            transform: rotate(-360deg);
-        }
+/* Mobile view */
+@media (max-width: 600px) {
+    .scene {
+        transform: scale(0.65);
     }
-
-    /* Mobile view */
-    @media (max-width: 600px) {
-        .scene {
-            transform: scale(0.65);
-        }
-    }
+}
 </style>
 </head>
 
@@ -148,37 +152,36 @@ body {
 
 <div class="scene">
 
-    <div class="center">
+    <a href="assignments.html" class="center">
         C Programming<br>Assignments
-        </div>
+    </a>
         
-        <div class="orbit">
+    <div class="orbit">
 
-            <a href="assignments.html" id="c1"><div>1</div></a>
-            <a href="assignments.html" id="c2"><div>2</div></a>
-            <a href="assignments.html" id="c3"><div>3</div></a>
-            <a href="assignments.html" id="c4"><div>4</div></a>
-            <a href="assignments.html" id="c5"><div>5</div></a>
-            <a href="assignments.html" id="c6"><div>6</div></a>
-            <a href="assignments.html" id="c7"><div>7</div></a>
-            <a href="assignments.html" id="c8"><div>8</div></a>
-            <a href="assignments.html" id="c9"><div>9</div></a>
-        <a href="assignments.html" id="c10"><div>10</div></a>
-        <a href="assignments.html" id="c11"><div>11</div></a>
-        <a href="assignments.html" id="c12"><div>12</div></a>
-        <a href="assignments.html" id="c13"><div>13</div></a>
-        <a href="assignments.html" id="c14"><div>14</div></a>
-        <a href="assignments.html" id="c15"><div>15</div></a>
-        <a href="assignments.html" id="c16"><div>16</div></a>
-        <a href="assignments.html" id="c17"><div>17</div></a>
-        <a href="assignments.html" id="c18"><div>18</div></a>
-        <a href="assignments.html" id="c19"><div>19</div></a>
-        <a href="assignments.html" id="c20"><div>20</div></a>
+        <div id="c1"><div>1</div></div>
+        <div id="c2"><div>2</div></div>
+        <div id="c3"><div>3</div></div>
+        <div id="c4"><div>4</div></div>
+        <div id="c5"><div>5</div></div>
+        <div id="c6"><div>6</div></div>
+        <div id="c7"><div>7</div></div>
+        <div id="c8"><div>8</div></div>
+        <div id="c9"><div>9</div></div>
+        <div id="c10"><div>10</div></div>
+        <div id="c11"><div>11</div></div>
+        <div id="c12"><div>12</div></div>
+        <div id="c13"><div>13</div></div>
+        <div id="c14"><div>14</div></div>
+        <div id="c15"><div>15</div></div>
+        <div id="c16"><div>16</div></div>
+        <div id="c17"><div>17</div></div>
+        <div id="c18"><div>18</div></div>
+        <div id="c19"><div>19</div></div>
+        <div id="c20"><div>20</div></div>
         
-        </div>
+    </div>
         
-        </div>
+</div>
         
-        </body>
-        </html>
-        
+</body>
+</html>
